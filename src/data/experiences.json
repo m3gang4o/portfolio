@@ -1,0 +1,195 @@
+[
+  {
+    "slug": "apple",
+    "company": "Apple Inc.",
+    "cursor": "/media/cursor-apple.png",
+    "title": "Front-End Engineer Intern, Marcom Platforms & Services (IS&T)",
+    "location": "Austin, TX",
+    "date": "May 2026 – August 2026",
+    "description": "Built and shipped interactive Back to School features for the apple.com homepage using React and TypeScript.",
+    "headline": "Back to School on apple.com",
+    "gallery": {
+      "heading": "My summer at Apple",
+      "images": [
+        { "src": "/media/experience/apple-campaign-mac.webp", "width": 1080, "height": 1440, "alt": "The three student portraits from “College, sorted.” on a MacBook running the apple.com homepage." },
+        { "src": "/media/experience/apple-campaign-store.webp", "width": 1080, "height": 1440, "alt": "Standing beside a “College, sorted.” sign with Mac and iPad artwork inside an Apple Store." },
+        { "src": "/media/experience/apple-logo-portrait.webp", "width": 1080, "height": 1440, "alt": "A portrait beneath the silver Apple logo on a curved white wall." },
+        { "src": "/media/experience/apple-rainbow-lawn.webp", "width": 1080, "height": 1440, "alt": "A rainbow arch spans the campus lawn in front of a glass building." },
+        { "src": "/media/experience/apple-rainbow-side.webp", "width": 1080, "height": 1439, "alt": "Looking toward the rainbow arch from the shade at the edge of the lawn." },
+        { "src": "/media/experience/apple-rainbow-portrait.webp", "width": 1080, "height": 1440, "alt": "A portrait in a red shirt with the rainbow arch in the distance." }
+      ]
+    },
+    "skillSummary": "[React], [TypeScript], [Git], [SVN], [Claude Code], [Handlebars] (introductory)",
+    "intro": "I spent the summer turning artwork for Apple’s Back to School campaign into interactions for the homepage. I built the student portraits that responded to your cursor and the sticker sequence you could play forward or backward by scrolling.",
+    "sections": [
+      {
+        "heading": "Bringing three students to life",
+        "paragraphs": [
+          "“College, sorted.” opened with a short film of three students. When it ended, each student held their final pose. On desktop, hovering over one played their solo animation while the other two stayed still. Moving the pointer away reset that student’s pose.",
+          "I wrote the [TypeScript] that coordinated the group film, three still images, and the solo clips. I loaded the solo clips in the background once the intro was ready. During QA, we caught a mismatch in the asset dimensions. Getting those edges to line up meant you could move from the film into a hover without seeing the student jump."
+        ],
+        "video": {
+          "src": "/media/experience/student-hover.mp4",
+          "poster": "/media/experience/student-hover.jpg",
+          "caption": "The opening film settles into three portraits, each with its own hover animation."
+        }
+      },
+      {
+        "heading": "Timing stickers to the scroll",
+        "paragraphs": [
+          "For the “Last Chance” tile, the designers and producers gave me [Sketch] layouts and a video showing stickers gathering around a Mac and an iPad. The video had a timeline. On the homepage, the visitor set the pace.",
+          "I mapped the distance scrolled through the tile to a point in the sticker sequence. Then I tuned how far you had to scroll between stickers, comparing each pass with the mockup. Too close together and the stickers arrived all at once. Too far apart and the page felt like it had stopped responding."
+        ],
+        "video": {
+          "src": "/media/experience/sticker-scroll.mp4",
+          "poster": "/media/experience/sticker-scroll.jpg",
+          "caption": "As the page scrolls, stickers build up around the products in the “Last Chance” tile."
+        }
+      },
+      {
+        "heading": "Maintaining the live site",
+        "paragraphs": [
+          "Between campaign releases, I updated copy, links, and images across apple.com and worked on accessibility and localization fixes. I also learned how a change moved from [Git] through the team’s [SVN] release process. I turned my notes into a guide for the next person learning that workflow."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ibm",
+    "company": "IBM",
+    "cursor": "/media/cursor-ibm.png",
+    "title": "Product Manager Co-op, IBM Verify",
+    "location": "Austin, TX",
+    "date": "August 2026 – December 2026",
+    "description": "Defining how IBM Verify could use signals from third-party tools to track AI agent ownership, detect risky activity, and automate security responses.",
+    "headline": "Governing AI agents with IBM Verify",
+    "skillSummary": "[product discovery], [competitive research], [AI identity governance], [Claude Compliance API]",
+    "intro": "An AI agent can keep its access after its owner leaves. As a product manager co-op on IBM Verify, IBM’s identity and access management (IAM) platform, I’m defining how Verify could track agents from creation through retirement. One integration I’m exploring uses Anthropic’s [Claude Compliance API] to help security teams spot risky activity and decide when Verify should respond automatically.",
+    "sections": [
+      {
+        "heading": "Agent risk use cases",
+        "useCases": [
+          {
+            "name": "Dormant agents",
+            "meaning": "An agent still has access after a period of inactivity.",
+            "validation": "Which event counts as activity? How long should an agent be idle before we alert someone or suspend access?"
+          },
+          {
+            "name": "Invalid owners",
+            "meaning": "The agent’s assigned owner has left or their account is inactive.",
+            "validation": "Can we match the agent to an active owner? If the owner is gone, who should be notified and who takes over?"
+          },
+          {
+            "name": "Bulk agent creation",
+            "meaning": "Someone creates an unusual number of agents in a short period.",
+            "validation": "Can we identify who created each agent and when? What would distinguish an expected rollout from a spike that needs review?"
+          },
+          {
+            "name": "Authentication failures",
+            "meaning": "An agent repeatedly tries and fails to sign in.",
+            "validation": "Are failed attempts recorded per agent? When should we alert the owner, suspend access, or revoke it?"
+          }
+        ]
+      },
+      {
+        "heading": "Comparing Okta and Microsoft Entra",
+        "paragraphs": [
+          "I reviewed public API and security documentation from Okta and Microsoft Entra. I compared how each platform handles agent identities over their lifecycle, what activity it makes visible, and how risk can influence access decisions. That comparison informed my recommendations for IBM Verify and helped identify third-party integrations worth investigating."
+        ]
+      },
+      {
+        "heading": "From security events to product requirements",
+        "paragraphs": [
+          "I worked with engineers, architects, and other product managers to check what each integration could support. I researched which security events we could retrieve through REST APIs and how an event-driven integration might use the Shared Signals Framework (SSF) and the Continuous Access Evaluation Protocol (CAEP). I also explored bulk file uploads, unexpected API key creation, unusual invitation patterns, and changes to administrative permissions.",
+          "I built validation matrices and wrote technical documentation to turn those findings into product requirements and acceptance criteria. For repeated sign-in failures, for example, we need to establish which attempts belong to the same agent, how many should trigger a review, and when an alert or an automatic suspension is appropriate. Putting those questions alongside the event data gave the team a concrete way to assess each recommendation before implementation."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sas",
+    "company": "SAS Institute",
+    "cursor": "/media/cursor-sas.png",
+    "title": "Web Design Intern",
+    "location": "Cary, NC",
+    "date": "May 2025 – May 2026",
+    "description": "Redesigned pages for 10,000+ SAS Hackathon users, built a sign-in experiment, and tested an AI prompt generator with users.",
+    "headline": "Web design and user research at SAS",
+    "skillSummary": "[Figma], [Framer], [Adobe Experience Manager], [JavaScript], [user testing], [A/B testing]",
+    "intro": "At SAS, I designed and built pages for more than 10,000 Hackathon users. I tested how the wording of a sign-in prompt affected the decision to sign in and watched people use our creative prompt generator to take an idea into an AI platform.",
+    "sections": [
+      {
+        "heading": "Redesigning the Hackathon website",
+        "paragraphs": [
+          "I worked with designers and engineers to take the Hackathon redesign from [Figma] layouts and [Framer] prototypes to responsive components in [Adobe Experience Manager]. I used WebAIM to check accessibility, [Lighthouse] to review page performance, and [Google Analytics] to understand how participants used the site."
+        ],
+        "links": [
+          { "label": "Hackathon redesign in Figma", "href": "https://www.figma.com/design/wME1cIbQqLTwCjaQTYxKEy/SAS-Hackathon?node-id=22-28&p=f&t=9mnEdzUPcHipprnz-0" }
+        ],
+        "image": {
+          "src": "/media/sasPres.jpg",
+          "alt": "SAS interns gathered around a presentation table in Cary.",
+          "caption": "Intern presentation day at SAS in Cary, North Carolina."
+        }
+      },
+      {
+        "heading": "Testing the sign-in prompt",
+        "paragraphs": [
+          "Would visitors be more likely to sign in if they knew what they would get out of it? I designed two versions of the same prompt. One said “Save your progress” and the other said “Sign in to continue.” Before testing, I chose to measure both how often visitors clicked the prompt and how often they finished signing in.",
+          "I built the component in [Adobe Experience Manager] with [HTML], [CSS], and vanilla [JavaScript]. The script randomly assigned a version on page load and saved it in local storage so returning visitors saw the same wording. A cookie remembered dismissals, and visitors could also dismiss the prompt by scrolling. I checked for layout shifts (CLS) and delays in loading the page’s main content (LCP).",
+          "I tagged views, clicks, dismissals, and scroll events by version for comparison in [Google Analytics]. The test is ongoing. Alongside click-through and completion rates, we’re watching the bounce rate, immediate dismissals, and other signs of frustration before choosing the wording."
+        ],
+        "design": {
+          "label": "See the sign-in prompt on SAS.com",
+          "href": "https://www.sas.com/en_us/sas-starter-kit.html#m-feedback",
+          "views": [
+            { "label": "Page view", "src": "/media/experience/sas-signin-page.webp", "alt": "The SAS Starter Kit page with the sign-in prompt open beneath the account icon in the upper right." },
+            { "label": "Close-up", "src": "/media/experience/sas-live-signin.webp", "alt": "On SAS.com, a “Stay Connected, Stay Ahead!” sign-in prompt opens beneath the account icon." }
+          ]
+        },
+        "links": [
+          { "label": "Sign-in mockup in Figma", "href": "https://www.figma.com/design/FMGkXwYOPdCoYCytEsYVc1/Sign-In-Mockup?m=auto&fuid=1507746314688508534" }
+        ]
+      },
+      {
+        "heading": "Testing the creative prompt generator",
+        "paragraphs": [
+          "During live [user testing], I watched people use the SAS Creative Prompt Generator to prepare prompts for an AI platform. Even after someone had written a prompt, they still had to figure out how to move it and its supporting documents into another tool.",
+          "The sessions gave us three priorities for the next design pass. We needed to revisit the use of red, make the file attachment step easier to follow, and simplify copying the prompt and its supporting material into the AI platform."
+        ],
+        "design": {
+          "label": "Try the Creative Prompt Generator",
+          "href": "https://m3gang4o.github.io/sas-prompt-generator/",
+          "views": [
+            { "src": "/media/experience/sas-prompt-generator.webp", "alt": "The SAS Creative Prompt Generator landing page with a security notice and a download for the SAS Brand Guidelines PDF." }
+          ]
+        },
+        "links": [
+          { "label": "Source code on GitHub", "href": "https://github.com/m3gang4o/sas-prompt-generator" },
+          { "label": "Creative Prompt Generator in Figma", "href": "https://www.figma.com/design/DjMsXF5WZXoe74OTPI253W/SAS-Creative-Prompt-Generator?node-id=0-1&p=f&t=BZUPAHjBYHYhugtx-0" },
+          { "label": "AI market analysis slides", "href": "https://www.figma.com/slides/hkvt1J1EN8r6Cp9bpZUEfG/AI-Market-Analysis?node-id=1-349&t=uc1fckpcOTRxbGkn-0" }
+        ]
+      },
+      {
+        "heading": "A reusable flip component",
+        "paragraphs": [
+          "I designed a reusable banner in [Figma] and prototyped its flip interaction in [Framer]. My manager asked me to make the banner smaller, so I reduced its height while keeping the message and the “More details” button together. The side-by-side view shows my initial design on the left and the revised banner on the right."
+        ],
+        "design": {
+          "label": "Open the flip component in Figma",
+          "href": "https://www.figma.com/design/IsQMd8LGAnMlZnIrOu5BGQ/Reusable-Component?t=zZ3sJCX2KNPWvCYf-0",
+          "views": [
+            { "label": "Close-up", "src": "/media/experience/sas-flip-detail.webp", "alt": "Close-up of the revised, shorter blue banner and its More details button above The Sector heading." },
+            { "label": "Side by side", "src": "/media/experience/sas-flip-component.webp", "alt": "My initial banner on the left and the smaller version I designed after my manager’s feedback on the right." }
+          ]
+        }
+      },
+      {
+        "heading": "From copy to HTML",
+        "paragraphs": [
+          "I also worked on a copy-to-HTML project in [Adobe Experience Manager], turning written content into [HTML] for SAS web pages."
+        ]
+      }
+    ]
+  }
+]

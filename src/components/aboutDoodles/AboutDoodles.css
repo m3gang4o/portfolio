@@ -1,0 +1,45 @@
+.about-content > .about-section {
+  position: relative;
+}
+
+.about-doodle {
+  --margin-width: calc((100vw - 860px) / 2);
+  --margin-gap: min(var(--doodle-gap), calc(var(--margin-width) * .27));
+  position: absolute;
+  top: var(--doodle-top);
+  width: min(var(--doodle-size), calc(var(--margin-width) - var(--margin-gap) - 14px));
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-doodle[data-side="left"] { right: calc(100% + var(--margin-gap)); }
+.about-doodle[data-side="right"] { left: calc(100% + var(--margin-gap)); }
+
+.doodle-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(var(--doodle-tilt));
+}
+
+.doodle-pencil-stroke {
+  stroke-dashoffset: clamp(0, calc(1 - (var(--draw, 0) - var(--start)) * var(--speed)), 1);
+  opacity: clamp(0, calc((var(--draw, 0) - var(--start)) * 1000), 1);
+}
+
+.about-doodle[data-drawn="true"] svg { pointer-events: auto; }
+.about-doodle[data-drawn="true"] .doodle-reveal { mask: none; }
+
+/* Once the side margins become narrower than the drawings, use the existing
+   space beside headings and between sections, without adding scroll distance. */
+@media (max-width: 1023px) {
+  .about-doodle {
+    top: var(--compact-top);
+    width: var(--compact-size);
+  }
+  .about-doodle[data-compact-side="left"] { left: var(--compact-inset); right: auto; }
+  .about-doodle[data-compact-side="right"] { right: var(--compact-inset); left: auto; }
+  .about-doodle:not([data-compact-side]) { display: none; }
+}

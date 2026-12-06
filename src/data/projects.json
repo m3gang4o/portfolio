@@ -1,0 +1,283 @@
+[
+  {
+    "id": "bucksHackathon",
+    "title": "Milwaukee Bucks Hackathon — 1st Place Win",
+    "year": "2025",
+    "thumbnail": "/media/bucks_thumb.png",
+    "description": "A data-driven victory in fan engagement strategy, engineered by Modine Manufacturing.",
+    "skills": [
+      "Business Analytics & Strategy",
+      "RFM Segmentation",
+      "Markov Chain Modeling",
+      "UX Gamification Design",
+      "Data Visualization",
+      "Slide Design & Storytelling",
+      "Team Collaboration & Communication"
+    ],
+    "role": "Analytics strategist & presenter",
+    "duration": "February 2025",
+    "client": "Milwaukee Bucks (in partnership with Modine Manufacturing)",
+    "sector": "Sports Analytics / Business Strategy",
+    "credits": {
+      "Team": "Megan Gao, Oscar Cheung, Sahithi Rampally, Antony Tran"
+    },
+    "links": [
+      {
+        "label": "Presentation PDF",
+        "href": "/media/bucks-present.pdf"
+      },
+      {
+        "label": "Official Hackathon Page",
+        "href": "https://www.nba.com/bucks/hackathon"
+      },
+      {
+        "label": "UNC Data Science Feature",
+        "href": "https://datascience.unc.edu/newspost/bucks-hackathon/"
+      }
+    ],
+    "pdf": "/media/bucks-present.pdf",
+    "video": "/media/bucks.mp4",
+    "name": "Milwaukee Bucks Hackathon",
+    "lead": "Our UNC team won first place with a plan to turn first-time Bucks fans into season ticket holders.",
+    "chapter": "Understanding fan loyalty",
+    "skillSummary": "[RFM segmentation], [Markov chain modeling], [data storytelling]",
+    "story": [
+      "The Bucks and Modine Manufacturing gave us real fan data to explore how the team could keep more fans engaged over time.",
+      "We grouped fans by how recently they bought tickets, how often they returned, and how much they spent. A [Markov chain model] helped us look at how fans moved between levels of engagement. We used those patterns to propose a rewards program with XP, badges, and tiered benefits, along with messages tailored to fans at risk of dropping off.",
+      "We received the brief on February 10 and submitted a two-minute pitch four days later. As finalists, we had three days to turn that pitch into a presentation for judges from the Bucks and Modine. Our team took first place and earned a VIP Bucks game experience."
+    ]
+  },
+  {
+    "id": "dulceCafe",
+    "title": "DULCE CAFE — WEBSITE REDESIGN",
+    "year": "2024",
+    "thumbnail": "/media/dulce_thumbnail.png",
+    "description": "A modern refresh for a beloved Durham coffee shop.",
+    "skills": [
+      "UX/UI design",
+      "Web development",
+      "Content strategy",
+      "Client communication",
+      "Branding & visual identity",
+      "CMS implementation",
+      "Mobile optimization"
+    ],
+    "role": "Lead UX/UI designer & developer, 1893 Brand Studio",
+    "duration": "July 2024 – present",
+    "client": "Dulce Cafe (Durham, NC)",
+    "sector": "Food & Beverage",
+    "credits": {
+      "Design & Development": "Megan Gao",
+      "Collaborators": "Antony Tran, Catherine Yoder, Max Marlow, Sanjana Gopalswamy, Oscar Cheung"
+    },
+    "links": [
+      {
+        "label": "Figma design & research",
+        "href": "https://www.figma.com/design/rl1gxTsZhthE2xq7Vl4NFY/Dulce-Cafe?node-id=0-1&t=pfLg88gCVrlzHtBy-1"
+      }
+    ],
+    "processImages": [
+      {
+        "src": "/media/old-dulce.png",
+        "caption": "Original website"
+      },
+      {
+        "src": "/media/old-dulce1.png",
+        "caption": "Original website, additional pages"
+      },
+      {
+        "src": "/media/dulce-wireframes.png",
+        "caption": "Wireframes"
+      },
+      {
+        "src": "/media/dulce-inspo.png",
+        "caption": "Visual references"
+      },
+      {
+        "src": "/media/dulce-styleguide.png",
+        "caption": "Style guide"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "src": "/media/dulce-home.mov",
+        "caption": "The homepage introduces the café, its specialties, and customer reviews.",
+        "label": "Home",
+        "poster": "/media/projects/dulce-home.jpg"
+      },
+      {
+        "src": "/media/dulce-about.mov",
+        "caption": "The About page brings together the owners’ story, locations, and careers link.",
+        "label": "About",
+        "poster": "/media/projects/dulce-about.jpg"
+      },
+      {
+        "src": "/media/dulce-order.mov",
+        "caption": "Customers can browse the menu and choose an online ordering service.",
+        "label": "Menu & ordering",
+        "poster": "/media/projects/dulce-order.jpg"
+      },
+      {
+        "src": "/media/dulce-contact.mov",
+        "caption": "The contact page keeps the café’s phone number, address, and email together.",
+        "label": "Contact",
+        "poster": "/media/projects/dulce-contact.jpg"
+      }
+    ],
+    "image": "/media/dulce.png",
+    "name": "Dulce Cafe",
+    "lead": "A website redesign for a Durham café, with a clearer path from browsing the menu to placing an order.",
+    "chapter": "Designing around the menu",
+    "skillSummary": "[Adobe XD], [responsive design], [CMS]",
+    "story": [
+      "We started with the café team’s priorities. Customers needed current menus and a way to order from their phones. The team needed to make those updates themselves.",
+      "We looked at other restaurant sites, including Spicy 9, and built mood boards around the café’s existing colors. In [Adobe XD], we worked out how the menu, photos, and ordering links would fit together at different screen sizes.",
+      "The finished site brought Uber Eats and Grubhub into the ordering flow. After beta testing, we trained the team to update the menus and photos in their [CMS]."
+    ]
+  },
+  {
+    "id": "elanProject",
+    "title": "ELAN — MOBILE SNEAKER MARKETPLACE",
+    "year": "2025",
+    "thumbnail": "/media/elan_thumb.png",
+    "description": "A sleek, mobile-first shopping experience for sneaker enthusiasts.",
+    "skills": [
+      "UX/UI design",
+      "Figma",
+      "Mobile interaction"
+    ],
+    "role": "UX/UI designer",
+    "client": "Personal / Academic",
+    "sector": "E-Commerce (Sneakers / Fashion)",
+    "credits": {
+      "Design": "Megan Gao",
+      "Prototype": "Megan Gao"
+    },
+    "links": [
+      {
+        "label": "Figma design & research",
+        "href": "https://www.figma.com/design/QFuJAfjfBIDLM3UQwZGkQc/ELAN---MEGAN?node-id=0-1&t=9sSY2kWZpJioSQgN-1"
+      }
+    ],
+    "screens": [
+      {
+        "src": "/media/land.png",
+        "caption": "Discover new releases and curated collections.",
+        "label": "Home"
+      },
+      {
+        "src": "/media/shoe.png",
+        "caption": "Inspect a pair, compare prices, and choose a purchase option.",
+        "label": "Product"
+      },
+      {
+        "src": "/media/profile.png",
+        "caption": "Find account details and past orders.",
+        "label": "Profile"
+      },
+      {
+        "src": "/media/checkout.png",
+        "caption": "Review the purchase and check out.",
+        "label": "Checkout"
+      }
+    ],
+    "image": "/media/elan.png",
+    "video": "/videos/record.mp4",
+    "name": "ELAN",
+    "lead": "A mobile sneaker marketplace prototype for finding a release, inspecting a pair, and checking out.",
+    "chapter": "From wireframe to prototype",
+    "skillSummary": "[Figma], [reusable components], [interaction design]",
+    "story": [
+      "ELAN began with an assigned wireframe in a design class. I used GOAT and StockX as references for how people discover and buy limited-edition sneakers. The name comes from the French word élan, a nod to the energy behind sneaker culture.",
+      "In [Figma], I built [reusable components] for product details, pricing, and purchase actions. Those components carry through browsing, authentication, and checkout so each step feels familiar. A next step I’d like to explore is adding motion to the interactions with React or Lottie."
+    ],
+    "type": "Class project"
+  },
+  {
+    "id": "uncGwcWebsiteRedesign",
+    "title": "UNC GWC — WEBSITE REDESIGN",
+    "year": "2025",
+    "thumbnail": "/media/gwc_thumb.png",
+    "description": "A modern, mission-driven revamp for Girls Who Code at UNC.",
+    "skills": [
+      "UX/UI design",
+      "Web development (HTML & CSS)",
+      "Information architecture",
+      "Brand + accessibility compliance",
+      "Team collaboration & leadership"
+    ],
+    "role": "Lead UX/UI Designer & Front-End Developer",
+    "duration": "Fall 2024 – Spring 2025",
+    "client": "UNC Girls Who Code",
+    "sector": "Education / Nonprofit",
+    "credits": {
+      "Design & Code": "Megan Gao",
+      "Collaborators": "Rachel Lin, Akshara Kolipaka, Divitha Kalidindi, Jacqueline Nguyen, Maria Thomas, Ishitha Jujjavarapu, Medha Nagaluri"
+    },
+    "links": [
+      {
+        "label": "Live website",
+        "href": "https://m3gang4o.github.io/girlswhocode/"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/m3gang4o/girlswhocode"
+      },
+      {
+        "label": "Figma design & research",
+        "href": "https://www.figma.com/design/YDkv35CESlNwlicvNdaC62/GWC-Site?node-id=0-1&m=dev&t=9sAZt4PUGsFRrQBX-1"
+      }
+    ],
+    "processImages": [
+      {
+        "src": "/media/inspo.png",
+        "caption": "Inspiration"
+      },
+      {
+        "src": "/media/wireframes.png",
+        "caption": "Wireframes"
+      },
+      {
+        "src": "/media/gwc-styleguide.png",
+        "caption": "Style Guide"
+      }
+    ],
+    "screens": [
+      {
+        "src": "/media/front.png",
+        "caption": "The homepage introduces the chapter and its mission.",
+        "label": "Home"
+      },
+      {
+        "src": "/media/about.png",
+        "caption": "Meet the leadership team, read FAQs, and find the community sign-up.",
+        "label": "About"
+      },
+      {
+        "src": "/media/Students.png",
+        "caption": "Middle school students can explore classes and sign up.",
+        "label": "Students"
+      },
+      {
+        "src": "/media/volunteers.png",
+        "caption": "UNC students can find volunteer roles and ways to teach.",
+        "label": "Volunteers"
+      },
+      {
+        "src": "/media/gallery.png",
+        "caption": "The gallery collects photos from the fall 2024 and spring 2025 semesters.",
+        "label": "Photo gallery"
+      }
+    ],
+    "image": "/media/gwc.png",
+    "name": "UNC Girls Who Code",
+    "lead": "A new chapter website that helps middle school students find a class and UNC volunteers get involved.",
+    "chapter": "Building the chapter site",
+    "skillSummary": "[HTML], [CSS], [GitHub Pages], [information architecture], [style guide]",
+    "story": [
+      "Our team started with the chapter’s WordPress site. It was hard to add custom features, and the pages gave students and volunteers little direction on how to sign up.",
+      "I studied other chapters’ sites, particularly UVA and UNC Charlotte, and put together a [style guide] using UNC blue, pastels, and a consistent set of icons. We chose hand-written [HTML] and [CSS] hosted on [GitHub Pages] so we could adapt the layouts ourselves.",
+      "I used a Google Form to collect page preferences and paired people up. We met weekly to review progress and refine the design. Over five to six weeks, we took the site from wireframes to a published, mobile-friendly resource with sign-up forms for both students and volunteers."
+    ]
+  }
+]

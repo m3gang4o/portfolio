@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Footer from './Footer';
 import Header from './Header'; 
 import './Feed.css';
-import { setInternalNavigation, isInternalNavigation } from '../utils/cookies';
+import { setInternalNavigation } from '../utils/cookies';
+import useBodyScrollLock from '../utils/useBodyScrollLock';
 
 const Feed = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -46,22 +47,19 @@ const Feed = () => {
     };
   }, [loading]);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-    document.body.style.overflow = isMenuOpen ? 'auto' : 'hidden';
-  };
-  
-  const openLightbox = (imageSrc) => {
-    setLightboxImage(imageSrc);
-    document.body.style.overflow = 'hidden'; 
-  };
+  useBodyScrollLock(isMenuOpen || Boolean(lightboxImage));
 
-  const closeLightbox = () => {
-    setLightboxImage(null);
-    document.body.style.overflow = 'auto'; 
-  };
+  const toggleMenu = () => setIsMenuOpen(open => !open);
+  const closeLightbox = () => setLightboxImage(null);
 
   const galleryItems = [
+    {
+      id: 'station-platform',
+      image: '/media/feed/station-platform.webp',
+      alt: 'A woman in sunglasses on a train platform with commuters waiting across the tracks.',
+      category: 'Tokyo, Japan',
+      size: 'medium'
+    },
     {
       id: 'galleryItem1',
       title: 'Blank Street Matcha!',
@@ -92,7 +90,15 @@ const Feed = () => {
       image: '/media/grass.jpg',
       category: '',
       link: '#',
-      size: 'large' 
+      size: 'large'
+    },
+    {
+      id: 'beach-portrait',
+      image: '/media/feed/beach-portrait.webp',
+      alt: 'A flash-lit portrait beside driftwood on a foggy beach.',
+      category: 'San Francisco, CA',
+      size: 'small',
+      startRowOnDesktop: true
     },
     {
       id: 'galleryItem5',
@@ -111,6 +117,12 @@ const Feed = () => {
       size: 'medium' 
     },
     {
+      id: 'lawson-storefront',
+      image: '/media/feed/lawson-storefront.webp',
+      alt: 'A woman in a white dress and black boots beneath a green Lawson Store 100 sign.',
+      size: 'medium'
+    },
+    {
       id: 'galleryItem7',
       title: '',
       image: '/media/taiwan.jpg',
@@ -127,12 +139,33 @@ const Feed = () => {
       size: 'small' 
     },
     {
+      id: 'tatami-room',
+      image: '/media/feed/tatami-room.webp',
+      alt: 'A woman sits cross-legged on tatami mats with her palms together beneath wooden beams.',
+      size: 'small',
+      position: '50% 75%'
+    },
+    {
       id: 'galleryItem9',
       title: 'sonny angel',
       image: '/media/sonny.jpg',
       category: '',
       link: '#',
       size: 'medium' 
+    },
+    {
+      id: 'snoopy-shop',
+      image: '/media/feed/snoopy-shop.webp',
+      alt: 'A woman rests her hand on a large Snoopy plush in a Peanuts shop.',
+      size: 'medium'
+    },
+    {
+      id: 'waterfront-group',
+      title: 'Apple intern Barge!',
+      image: '/media/feed/waterfront-group.webp',
+      alt: 'A soft-focus group portrait by the water beneath a cloud-filled sky.',
+      category: 'Austin, TX',
+      size: 'medium'
     },
     {
       id: 'galleryItem10',
@@ -149,6 +182,12 @@ const Feed = () => {
       category: 'paris',
       link: '#',
       size: 'small' 
+    },
+    {
+      id: 'grocery-aisle',
+      image: '/media/feed/grocery-aisle.webp',
+      alt: 'A woman in a gray hoodie browsing shelves of packaged food in a grocery aisle.',
+      size: 'small'
     },
     {
       id: 'galleryItem12',
@@ -173,6 +212,12 @@ const Feed = () => {
       category: 'Upstate NY',
       link: '#',
       size: 'medium' 
+    },
+    {
+      id: 'matcha-by-the-window',
+      image: '/media/feed/matcha-by-the-window.webp',
+      alt: 'A woman holds two iced matcha drinks beside a sunlit street-facing window.',
+      size: 'medium'
     },
     {
       id: 'galleryItem15',
@@ -207,6 +252,12 @@ const Feed = () => {
       size: 'medium' 
     },
     {
+      id: 'meditation',
+      image: '/media/feed/meditation.webp',
+      alt: 'A seated woman meditates with her hands on her knees beside a small vase of greenery.',
+      size: 'medium'
+    },
+    {
       id: 'galleryItem19',
       title: '',
       image: '/media/nyc.jpg',
@@ -224,7 +275,7 @@ const Feed = () => {
     }
   ];
 
-  return (
+  const content = (
     <div className="feed-container">
       {loading ? (
         <div className="video-loading-screen">
@@ -252,19 +303,14 @@ const Feed = () => {
         <>
           <Header isMenuOpen={isMenuOpen} toggleMenu={toggleMenu} />
 
-          <div className={`menu ${isMenuOpen ? 'open' : ''}`}>
-            <Link to="/" className="menu-item terminal-style" onClick={() => setInternalNavigation()}>$ cd /HOME</Link>
-            <Link to="/feed" className="menu-item terminal-style" onClick={() => setInternalNavigation()}>$ open FEED.app</Link>
-            <Link to="/about" className="menu-item terminal-style" onClick={() => setInternalNavigation()}>$ man ABOUT</Link>
-          </div>
-
           <div className="feed-masonry-grid">
             {galleryItems.map(galleryItem => (
               <div 
                 key={galleryItem.id} 
                 className={`feed-item feed-item-${galleryItem.size}`}
+                data-start-row={galleryItem.startRowOnDesktop || undefined}
               >
-                <div className="feed-item-image-container" onClick={() => openLightbox(galleryItem.image)} style={{cursor: 'pointer'}}>
+                <div className="feed-item-image-container" onClick={() => setLightboxImage(galleryItem)} style={{cursor: 'pointer'}}>
                   {galleryItem.category && (
                     <div className={`feed-item-category ${galleryItem.category.toLowerCase().replace(' ', '-')}`}>
                       {galleryItem.category}
@@ -272,11 +318,12 @@ const Feed = () => {
                   )}
                   <img 
                     src={galleryItem.image} 
-                    alt={galleryItem.title} 
+                    alt={galleryItem.alt || galleryItem.title}
+                    style={galleryItem.position ? {objectPosition: galleryItem.position} : undefined}
                     className="feed-item-image" 
                   />
                 </div>
-                <h3 className="feed-item-title">{galleryItem.title}</h3> 
+                {galleryItem.title && <h3 className="feed-item-title">{galleryItem.title}</h3>}
               </div>
             ))}
           </div>
@@ -285,13 +332,20 @@ const Feed = () => {
             <div className="simple-lightbox-overlay" onClick={closeLightbox}>
               <div className="simple-lightbox-content" onClick={(e) => e.stopPropagation()}>
                 <button className="close-lightbox-button" onClick={closeLightbox}>&times;</button>
-                <img src={lightboxImage} alt="Enlarged view" className="simple-lightbox-image" />
+                <img src={lightboxImage.image} alt={lightboxImage.alt || lightboxImage.title || 'Enlarged view'} className="simple-lightbox-image" />
               </div>
             </div>
           )}
         </>
       )}
     </div>
+  );
+
+  return (
+    <>
+      {content}
+      {!loading && <Footer />}
+    </>
   );
 };
 

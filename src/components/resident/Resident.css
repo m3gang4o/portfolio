@@ -1,0 +1,23 @@
+.resident-ledge {
+  position: absolute;
+  display: block;
+  left: 4%;
+  bottom: 1px;
+  width: min(224px, 27%);
+  height: auto;
+  aspect-ratio: 4.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.signature-footer-main {
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .resident-ledge {
+    left: auto;
+    right: 0;
+    width: min(152px, 38%);
+  }
+}

@@ -1,0 +1,39 @@
+button.skill-mention {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  vertical-align: baseline;
+  text-decoration: underline dotted #91776e;
+  text-underline-offset: .19em;
+  cursor: help;
+}
+
+.skill-mention:focus-visible {
+  outline: 2px solid #866052;
+  outline-offset: 2px;
+}
+
+.skill-symbol {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ded8d4;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 9%);
+  color: #322b28;
+}
+
+.skill-symbol svg { width: 19px; height: 19px; }
+.case-skills { grid-column: 1 / -1; }

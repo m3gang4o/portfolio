@@ -1,0 +1,108 @@
+.life-lately {
+  --pencil-accent: #8b5347;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.8vw, 3.25rem);
+  background: white;
+  color: #302d2b;
+}
+
+.life-lately, .life-lately h2 {
+  scroll-margin-top: 116px;
+}
+
+.life-lately h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+  letter-spacing: 0.025em;
+}
+
+.life-lately h2 span {
+  color: var(--pencil-accent);
+}
+
+.life-lately ul {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.life-lately li {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+}
+
+.life-sketch {
+  display: block;
+  width: clamp(2.5rem, 4.5vw, 3.15rem);
+  height: auto;
+  flex: none;
+  fill: none;
+  stroke: #37312e;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.life-sketch path:nth-child(3n+2) {
+  stroke-width: 1.55;
+}
+
+.life-sketch .pencil-shading path {
+  stroke-width: 1.05;
+  opacity: .75;
+}
+
+.life-lately-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .life-lately {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.life-lately-note {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.life-lately-note strong {
+  margin-inline-end: 0.45em;
+  font-weight: 600;
+}
+
+.life-lately-note span {
+  color: #554e4b;
+  font: 400 0.875rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.life-lately-note a {
+  color: var(--pencil-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.life-lately-note a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .life-sketch[data-reveal] path {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .life-sketch[data-reveal="drawing"] path {
+    animation: life-pencil-pass 420ms ease-out calc(var(--pass) * 80ms) both;
+  }
+
+  @keyframes life-pencil-pass {
+    to { stroke-dashoffset: 0; }
+  }
+}
