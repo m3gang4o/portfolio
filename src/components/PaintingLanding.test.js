@@ -10,8 +10,6 @@ test.each([
   jest.spyOn(HTMLMediaElement.prototype, 'readyState', 'get').mockReturnValue(4);
   jest.spyOn(HTMLMediaElement.prototype, 'duration', 'get').mockReturnValue(8);
   const seeking = jest.spyOn(HTMLMediaElement.prototype, 'seeking', 'get').mockReturnValue(false);
-  const originalMatchMedia = window.matchMedia;
-  const originalResizeObserver = window.ResizeObserver;
   const originalImage = window.Image;
   let currentSheet;
   window.Image = class {
@@ -22,8 +20,6 @@ test.each([
       this.onload();
     }
   };
-  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  window.ResizeObserver = class { observe() {} disconnect() {} };
 
   const { container, unmount } = render(<><header className="header" /><PaintingLanding /></>);
   try {
@@ -77,8 +73,6 @@ test.each([
     expect(frames.style.backgroundImage).toContain('/landing/frames/5.webp');
   } finally {
     unmount();
-    window.matchMedia = originalMatchMedia;
-    window.ResizeObserver = originalResizeObserver;
     window.Image = originalImage;
     jest.restoreAllMocks();
     jest.useRealTimers();
