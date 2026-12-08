@@ -46,10 +46,12 @@ export default function PaintingLanding() {
     let frame = 0;
     let target = 0;
     let lastOpacity = 1;
-    let seekStarted = 0;
+    let seekStarted = null;
     let slowSeeks = 0;
-    const fallback = () => setMediaFailed(true);
-    let timeout = window.setTimeout(fallback, 10000);
+    let timeout;
+    const fallback = () => {
+      if (!document.hidden) setMediaFailed(true);
+    };
 
     // Keep only the latest target while the decoder is busy. The seeked event
     // applies it even when scrolling has already stopped.
@@ -81,7 +83,7 @@ export default function PaintingLanding() {
     }
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!document.hidden && !frame) frame = requestAnimationFrame(update);
     }
 
     function ready() {
@@ -91,26 +93,63 @@ export default function PaintingLanding() {
 
     function seeked() {
       clearTimeout(timeout);
-      slowSeeks = performance.now() - seekStarted > 350 ? slowSeeks + 1 : 0;
+      if (seekStarted !== null) {
+        slowSeeks = performance.now() - seekStarted > 350 ? slowSeeks + 1 : 0;
+        seekStarted = null;
+      }
       if (slowSeeks >= 3) fallback();
       else schedule();
     }
 
+    function syncVisibility() {
+      // Hidden tabs can suspend decoding and delay seeked until they return.
+      clearTimeout(timeout);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      seekStarted = null;
+      slowSeeks = 0;
+      if (document.hidden) return;
+
+      const loadSuspended = video.readyState < 2 && video.networkState === video.NETWORK_IDLE;
+      if (video.seeking || loadSuspended || video.error?.code === 1) {
+        video.load();
+      }
+      if (video.readyState < 2) timeout = window.setTimeout(fallback, 10000);
+      update();
+    }
+
+    function restorePage(event) {
+      if (event.persisted) syncVisibility();
+    }
+
+    function mediaError() {
+      // A background load can be aborted and retried on return.
+      const error = video.error;
+      if (error && !(document.hidden && error.code === error.MEDIA_ERR_ABORTED)) setMediaFailed(true);
+    }
+
     video.addEventListener('loadeddata', ready);
+    video.addEventListener('canplay', schedule);
     video.addEventListener('seeked', seeked);
+    video.addEventListener('error', mediaError);
+    document.addEventListener('visibilitychange', syncVisibility);
+    window.addEventListener('pageshow', restorePage);
     window.addEventListener('scroll', schedule, { passive: true });
     const observer = new ResizeObserver(schedule);
     observer.observe(stage);
     observer.observe(track);
-    if (video.readyState >= 2) ready();
-    update();
+    syncVisibility();
 
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timeout);
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
+      window.removeEventListener('pageshow', restorePage);
+      document.removeEventListener('visibilitychange', syncVisibility);
+      video.removeEventListener('error', mediaError);
       video.removeEventListener('loadeddata', ready);
+      video.removeEventListener('canplay', schedule);
       video.removeEventListener('seeked', seeked);
       stage.style.removeProperty('--paint-opacity');
     };
@@ -127,7 +166,7 @@ export default function PaintingLanding() {
           ) : (
             <video ref={videoRef} className="painting-art" src={artwork.video}
               poster={artwork.poster} preload="auto" muted playsInline disablePictureInPicture
-              aria-hidden="true" onError={() => setMediaFailed(true)} />
+              aria-hidden="true" />
           )}
         </div>
       </div>
