@@ -20,8 +20,8 @@ function createFrameRenderer(layer, onError) {
     if (!sheet.complete || !sheet.naturalWidth) return;
     const tile = frameIndex % 16;
     layer.style.backgroundImage = `url("${sheet.src}")`;
+    layer.style.backgroundSize = '400% 400%';
     layer.style.backgroundPosition = `${(tile % 4) * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
-    layer.hidden = false;
   }
   function disconnect() {
     if (sheet) sheet.onload = sheet.onerror = null;
@@ -91,13 +91,22 @@ export default function PaintingLanding() {
       seekTimer = 0;
     }
 
+    function showImageFrames() {
+      if (!frameRenderer) {
+        const layer = framesRef.current;
+        // The opening portrait covers a discarded video surface while the sheet loads.
+        layer.hidden = false;
+        frameRenderer = createFrameRenderer(layer, () => setMediaFailed(true));
+      }
+      frameRenderer.seek(target);
+    }
+
     function watchSeek() {
       if (seekTimer) return;
       seekTimer = window.setTimeout(() => {
         seekTimer = 0;
         if (document.hidden) return;
-        frameRenderer = createFrameRenderer(framesRef.current, () => setMediaFailed(true));
-        frameRenderer.seek(target);
+        showImageFrames();
       }, 1500);
     }
 
@@ -134,7 +143,6 @@ export default function PaintingLanding() {
     }
 
     function update() {
-      frame = 0;
       const bounds = track.getBoundingClientRect();
       const distance = bounds.height - stage.offsetHeight;
       target = clamp(-bounds.top / Math.max(1, distance));
@@ -151,20 +159,23 @@ export default function PaintingLanding() {
     }
 
     function schedule() {
-      if (!document.hidden && !frame) frame = requestAnimationFrame(update);
+      if (!document.hidden && !frame) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          update();
+        });
+      }
     }
 
     function syncVisibility() {
       clearSeekTimer();
       cancelAnimationFrame(frame);
       frame = 0;
+      // Safari can discard the visible frame without firing a seek or error event.
+      showImageFrames();
       if (document.hidden) return;
-
-      const loadSuspended = video.readyState < video.HAVE_METADATA && video.networkState === video.NETWORK_IDLE;
-      if (!frameRenderer && (video.seeking || loadSuspended || video.error?.code === 1)) {
-        video.load();
-      }
       update();
+      schedule();
     }
 
     function restorePage(event) {
@@ -172,9 +183,10 @@ export default function PaintingLanding() {
     }
 
     function mediaError() {
-      // A background load can be aborted and retried on return.
-      const error = video.error;
-      if (!frameRenderer && error && !(document.hidden && error.code === error.MEDIA_ERR_ABORTED)) setMediaFailed(true);
+      if (video.error && !frameRenderer) {
+        clearSeekTimer();
+        showImageFrames();
+      }
     }
 
     function seeked() {
@@ -189,12 +201,14 @@ export default function PaintingLanding() {
     video.addEventListener('error', mediaError);
     document.addEventListener('visibilitychange', syncVisibility);
     window.addEventListener('pageshow', restorePage);
-    window.addEventListener('scroll', schedule, { passive: true });
+    // A real scroll may arrive before Safari restarts animation callbacks.
+    window.addEventListener('scroll', update, { passive: true });
     const observer = new ResizeObserver(schedule);
     observer.observe(stage);
     observer.observe(track);
     loadClip();
-    syncVisibility();
+    if (document.hidden) syncVisibility();
+    else update();
 
     return () => {
       cancelAnimationFrame(frame);
@@ -202,7 +216,7 @@ export default function PaintingLanding() {
       frameRenderer?.disconnect();
       controller.abort();
       observer.disconnect();
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', update);
       window.removeEventListener('pageshow', restorePage);
       document.removeEventListener('visibilitychange', syncVisibility);
       video.removeEventListener('error', mediaError);
@@ -225,7 +239,8 @@ export default function PaintingLanding() {
             <img className="painting-art" src={artwork.poster} alt="Painted figure wearing sunglasses and black trousers" />
           ) : (
             <>
-              <div ref={framesRef} className="painting-art painting-frames" hidden aria-hidden="true" />
+              <div ref={framesRef} className="painting-art painting-frames" hidden aria-hidden="true"
+                style={{ backgroundImage: `url("${artwork.poster}")` }} />
               <video ref={videoRef} className="painting-art"
                 poster={artwork.poster} preload="auto" muted playsInline disablePictureInPicture
                 aria-hidden="true" />

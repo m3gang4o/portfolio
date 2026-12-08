@@ -60,7 +60,8 @@ body:has(.portfolio-home) {
 .painting-frames {
   position: absolute;
   inset: 0;
-  background-size: 400% 400%;
+  background-size: contain;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
