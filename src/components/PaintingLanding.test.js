@@ -18,7 +18,7 @@ test.each([
     constructor() { currentSheet = this; }
     finishLoading() {
       this.complete = true;
-      this.naturalWidth = 3072;
+      this.naturalWidth = 3840;
       this.onload();
     }
   };
@@ -44,24 +44,37 @@ test.each([
     expect(frames.hidden).toBe(false);
     expect(frames.style.backgroundImage).toContain('/landing/landing.jpg');
     currentSheet.finishLoading();
-    const startingSheet = progress === 0 ? 0 : 1;
-    expect(frames.style.backgroundImage).toContain(`/landing/frames/${startingSheet}.jpg`);
+    const startingSheet = progress === 0 ? 0 : 5;
+    expect(frames.style.backgroundImage).toContain(`/landing/frames/${startingSheet}.webp`);
+    expect(frames.style.backgroundSize).toBe('300% 300%');
+
+    // A single source-frame step must advance the picture after a tab switch.
+    const startingTile = frames.style.backgroundPosition;
+    const nextFrame = Math.floor(progress * 193) + 1;
+    bounds.top = -1000 * (nextFrame + 0.5) / 193;
+    fireEvent.scroll(window);
+    expect(frames.style.backgroundPosition).not.toBe(startingTile);
 
     bounds.top = -750;
     fireEvent.scroll(window);
     // The preceding image stays painted while the new sheet is in flight.
-    expect(frames.style.backgroundImage).toContain(`/landing/frames/${startingSheet}.jpg`);
+    expect(frames.style.backgroundImage).toContain(`/landing/frames/${startingSheet}.webp`);
     currentSheet.finishLoading();
-    expect(frames.style.backgroundImage).toContain('/landing/frames/4.jpg');
+    expect(frames.style.backgroundImage).toContain('/landing/frames/16.webp');
     hidden.mockReturnValue(true);
     fireEvent(document, new Event('visibilitychange'));
     hidden.mockReturnValue(false);
     fireEvent(document, new Event('visibilitychange'));
-    expect(frames.style.backgroundImage).toContain('/landing/frames/4.jpg');
+    expect(frames.style.backgroundImage).toContain('/landing/frames/16.webp');
+    bounds.top = -1000;
+    fireEvent.scroll(window);
+    currentSheet.finishLoading();
+    expect(frames.style.backgroundImage).toContain('/landing/frames/21.webp');
+    expect(frames.style.backgroundPosition).toBe('0% 50%');
     bounds.top = -250;
     fireEvent.scroll(window);
     currentSheet.finishLoading();
-    expect(frames.style.backgroundImage).toContain('/landing/frames/1.jpg');
+    expect(frames.style.backgroundImage).toContain('/landing/frames/5.webp');
   } finally {
     unmount();
     window.matchMedia = originalMatchMedia;

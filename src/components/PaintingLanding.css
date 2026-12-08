@@ -76,3 +76,22 @@ body:has(.portfolio-home) {
 .painting-landing[data-still="true"] .painting-stage {
   position: relative;
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .painting-landing {
+    /* Keep the same close framing as the pieces travel out to the edges. */
+    --frame-height: min(var(--available-height), calc(56.25vw * 2.1));
+  }
+
+  .painting-stage {
+    display: grid;
+    grid-template: var(--frame-height) / minmax(0, 1fr);
+    place-items: center;
+    overflow-x: clip;
+  }
+
+  .painting-paper {
+    width: calc(var(--frame-height) * 16 / 9);
+    margin-inline: 0;
+  }
+}

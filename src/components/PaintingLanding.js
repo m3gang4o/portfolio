@@ -11,33 +11,39 @@ const clamp = value => Math.max(0, Math.min(1, value));
 const smoothstep = value => value * value * (3 - 2 * value);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// The seven sheets hold every other source frame (0 through 192), in 4 × 4 grids.
+// Each tile is one native 1280 × 720 frame of the 24 fps clip.
+const frameCount = 193;
+const tilesAcross = 3;
+const framesPerSheet = tilesAcross * tilesAcross;
+
 function createFrameRenderer(layer, onError) {
   let sheet;
   let sheetIndex = -1;
   let frameIndex;
   function paint() {
     if (!sheet.complete || !sheet.naturalWidth) return;
-    const tile = frameIndex % 16;
+    const tile = frameIndex % framesPerSheet;
+    const step = 100 / (tilesAcross - 1);
     layer.style.backgroundImage = `url("${sheet.src}")`;
-    layer.style.backgroundSize = '400% 400%';
-    layer.style.backgroundPosition = `${(tile % 4) * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
+    layer.style.backgroundSize = `${tilesAcross * 100}% ${tilesAcross * 100}%`;
+    layer.style.backgroundPosition = `${(tile % tilesAcross) * step}% ${Math.floor(tile / tilesAcross) * step}%`;
   }
   function disconnect() {
     if (sheet) sheet.onload = sheet.onerror = null;
   }
   return {
     seek(progress) {
-      const next = Math.round(progress * 96);
+      const next = Math.min(frameCount - 1, Math.floor(progress * frameCount));
       if (next === frameIndex) return;
       frameIndex = next;
-      if (Math.floor(next / 16) !== sheetIndex) {
+      const nextSheet = Math.floor(next / framesPerSheet);
+      if (nextSheet !== sheetIndex) {
         disconnect();
-        sheetIndex = Math.floor(next / 16);
+        sheetIndex = nextSheet;
         sheet = new Image();
         sheet.onload = paint;
         sheet.onerror = onError;
-        sheet.src = `/landing/frames/${sheetIndex}.jpg`;
+        sheet.src = `/landing/frames/${sheetIndex}.webp`;
       }
       paint();
     },
@@ -144,7 +150,7 @@ export default function PaintingLanding() {
 
     function update() {
       const bounds = track.getBoundingClientRect();
-      const distance = bounds.height - stage.offsetHeight;
+      const distance = bounds.height - stage.getBoundingClientRect().height;
       target = clamp(-bounds.top / Math.max(1, distance));
 
       // Keep the final frame visible at release. Fade with the portion of the
