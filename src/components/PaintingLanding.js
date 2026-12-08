@@ -11,10 +11,45 @@ const clamp = value => Math.max(0, Math.min(1, value));
 const smoothstep = value => value * value * (3 - 2 * value);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// The seven sheets hold every other source frame (0 through 192), in 4 × 4 grids.
+function createFrameRenderer(layer, onError) {
+  let sheet;
+  let sheetIndex = -1;
+  let frameIndex;
+  function paint() {
+    if (!sheet.complete || !sheet.naturalWidth) return;
+    const tile = frameIndex % 16;
+    layer.style.backgroundImage = `url("${sheet.src}")`;
+    layer.style.backgroundPosition = `${(tile % 4) * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
+    layer.hidden = false;
+  }
+  function disconnect() {
+    if (sheet) sheet.onload = sheet.onerror = null;
+  }
+  return {
+    seek(progress) {
+      const next = Math.round(progress * 96);
+      if (next === frameIndex) return;
+      frameIndex = next;
+      if (Math.floor(next / 16) !== sheetIndex) {
+        disconnect();
+        sheetIndex = Math.floor(next / 16);
+        sheet = new Image();
+        sheet.onload = paint;
+        sheet.onerror = onError;
+        sheet.src = `/landing/frames/${sheetIndex}.jpg`;
+      }
+      paint();
+    },
+    disconnect,
+  };
+}
+
 export default function PaintingLanding() {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
   const videoRef = useRef(null);
+  const framesRef = useRef(null);
   const [reduceMotion, setReduceMotion] = useState(() => reducedMotion().matches);
   const [mediaFailed, setMediaFailed] = useState(false);
   const still = reduceMotion || mediaFailed;
@@ -48,6 +83,23 @@ export default function PaintingLanding() {
     let lastOpacity = 1;
     const controller = new AbortController();
     let clipUrl;
+    let frameRenderer;
+    let seekTimer = 0;
+
+    function clearSeekTimer() {
+      clearTimeout(seekTimer);
+      seekTimer = 0;
+    }
+
+    function watchSeek() {
+      if (seekTimer) return;
+      seekTimer = window.setTimeout(() => {
+        seekTimer = 0;
+        if (document.hidden) return;
+        frameRenderer = createFrameRenderer(framesRef.current, () => setMediaFailed(true));
+        frameRenderer.seek(target);
+      }, 1500);
+    }
 
     // Keep the short clip available for random seeks when Safari resumes its decoder.
     async function loadClip() {
@@ -66,10 +118,19 @@ export default function PaintingLanding() {
     // Keep only the latest target while the decoder is busy. The seeked event
     // applies it even when scrolling has already stopped.
     function seek() {
-      if (video.readyState < video.HAVE_METADATA || !Number.isFinite(video.duration) || video.seeking) return;
+      if (frameRenderer) {
+        frameRenderer.seek(target);
+        return;
+      }
+      if (video.readyState < video.HAVE_METADATA || !Number.isFinite(video.duration) || video.seeking) {
+        if (target > 0) watchSeek();
+        return;
+      }
+      clearSeekTimer();
       const time = Math.min(target * video.duration, Math.max(0, video.duration - 0.001));
       if (Math.abs(video.currentTime - time) < 0.001) return;
       video.currentTime = time;
+      watchSeek();
     }
 
     function update() {
@@ -94,12 +155,13 @@ export default function PaintingLanding() {
     }
 
     function syncVisibility() {
+      clearSeekTimer();
       cancelAnimationFrame(frame);
       frame = 0;
       if (document.hidden) return;
 
       const loadSuspended = video.readyState < video.HAVE_METADATA && video.networkState === video.NETWORK_IDLE;
-      if (video.seeking || loadSuspended || video.error?.code === 1) {
+      if (!frameRenderer && (video.seeking || loadSuspended || video.error?.code === 1)) {
         video.load();
       }
       update();
@@ -112,13 +174,18 @@ export default function PaintingLanding() {
     function mediaError() {
       // A background load can be aborted and retried on return.
       const error = video.error;
-      if (error && !(document.hidden && error.code === error.MEDIA_ERR_ABORTED)) setMediaFailed(true);
+      if (!frameRenderer && error && !(document.hidden && error.code === error.MEDIA_ERR_ABORTED)) setMediaFailed(true);
+    }
+
+    function seeked() {
+      clearSeekTimer();
+      schedule();
     }
 
     video.addEventListener('loadedmetadata', schedule);
     video.addEventListener('loadeddata', schedule);
     video.addEventListener('canplay', schedule);
-    video.addEventListener('seeked', schedule);
+    video.addEventListener('seeked', seeked);
     video.addEventListener('error', mediaError);
     document.addEventListener('visibilitychange', syncVisibility);
     window.addEventListener('pageshow', restorePage);
@@ -131,6 +198,8 @@ export default function PaintingLanding() {
 
     return () => {
       cancelAnimationFrame(frame);
+      clearSeekTimer();
+      frameRenderer?.disconnect();
       controller.abort();
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
@@ -140,7 +209,7 @@ export default function PaintingLanding() {
       video.removeEventListener('loadedmetadata', schedule);
       video.removeEventListener('loadeddata', schedule);
       video.removeEventListener('canplay', schedule);
-      video.removeEventListener('seeked', schedule);
+      video.removeEventListener('seeked', seeked);
       if (clipUrl) URL.revokeObjectURL(clipUrl);
       stage.style.removeProperty('--paint-opacity');
     };
@@ -155,9 +224,12 @@ export default function PaintingLanding() {
           {still ? (
             <img className="painting-art" src={artwork.poster} alt="Painted figure wearing sunglasses and black trousers" />
           ) : (
-            <video ref={videoRef} className="painting-art"
-              poster={artwork.poster} preload="auto" muted playsInline disablePictureInPicture
-              aria-hidden="true" />
+            <>
+              <div ref={framesRef} className="painting-art painting-frames" hidden aria-hidden="true" />
+              <video ref={videoRef} className="painting-art"
+                poster={artwork.poster} preload="auto" muted playsInline disablePictureInPicture
+                aria-hidden="true" />
+            </>
           )}
         </div>
       </div>

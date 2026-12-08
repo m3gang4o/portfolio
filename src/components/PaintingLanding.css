@@ -38,6 +38,7 @@ body:has(.portfolio-home) {
 }
 
 .painting-paper {
+  position: relative;
   width: min(100%, calc(var(--frame-height) * 16 / 9));
   height: var(--frame-height);
   margin-inline: auto;
@@ -54,6 +55,21 @@ body:has(.portfolio-home) {
   /* Match the near-white paper in the clip to the page. */
   filter: brightness(1.02);
   mix-blend-mode: darken;
+}
+
+.painting-frames {
+  position: absolute;
+  inset: 0;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+}
+
+.painting-frames[hidden] {
+  display: none;
+}
+
+.painting-frames:not([hidden]) + video {
+  visibility: hidden;
 }
 
 .painting-landing[data-still="true"] .painting-stage {
