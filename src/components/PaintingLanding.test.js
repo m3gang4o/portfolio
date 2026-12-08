@@ -37,6 +37,18 @@ test('an interrupted seek resumes at the current scroll position after a tab swi
     fireEvent(document, new Event('visibilitychange'));
     expect(load).toHaveBeenCalledTimes(1);
     expect(video.currentTime).toBe(4);
+
+    // Safari can deliver the first decoded frame several seconds after returning.
+    seeking.mockReturnValue(true);
+    act(() => jest.advanceTimersByTime(3500));
+    expect(track.querySelector('video')).toBe(video);
+    bounds.top = -750;
+    fireEvent.scroll(window);
+    act(() => jest.advanceTimersByTime(32));
+    seeking.mockReturnValue(false);
+    fireEvent.seeked(video);
+    act(() => jest.advanceTimersByTime(32));
+    expect(video.currentTime).toBe(6);
   } finally {
     unmount();
     window.matchMedia = originalMatchMedia;

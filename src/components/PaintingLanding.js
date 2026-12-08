@@ -46,23 +46,30 @@ export default function PaintingLanding() {
     let frame = 0;
     let target = 0;
     let lastOpacity = 1;
-    let seekStarted = null;
-    let slowSeeks = 0;
-    let timeout;
-    const fallback = () => {
-      if (!document.hidden) setMediaFailed(true);
-    };
+    const controller = new AbortController();
+    let clipUrl;
+
+    // Keep the short clip available for random seeks when Safari resumes its decoder.
+    async function loadClip() {
+      try {
+        const response = await fetch(artwork.video, { signal: controller.signal });
+        if (!response.ok) throw new Error('Landing video unavailable');
+        const clip = await response.blob();
+        if (controller.signal.aborted) return;
+        clipUrl = URL.createObjectURL(clip);
+        video.src = clipUrl;
+      } catch {
+        if (!controller.signal.aborted) video.src = artwork.video;
+      }
+    }
 
     // Keep only the latest target while the decoder is busy. The seeked event
     // applies it even when scrolling has already stopped.
     function seek() {
-      if (video.readyState < 2 || !Number.isFinite(video.duration) || video.seeking) return;
+      if (video.readyState < video.HAVE_METADATA || !Number.isFinite(video.duration) || video.seeking) return;
       const time = Math.min(target * video.duration, Math.max(0, video.duration - 0.001));
       if (Math.abs(video.currentTime - time) < 0.001) return;
-      seekStarted = performance.now();
       video.currentTime = time;
-      clearTimeout(timeout);
-      timeout = window.setTimeout(fallback, 2000);
     }
 
     function update() {
@@ -86,35 +93,15 @@ export default function PaintingLanding() {
       if (!document.hidden && !frame) frame = requestAnimationFrame(update);
     }
 
-    function ready() {
-      clearTimeout(timeout);
-      schedule();
-    }
-
-    function seeked() {
-      clearTimeout(timeout);
-      if (seekStarted !== null) {
-        slowSeeks = performance.now() - seekStarted > 350 ? slowSeeks + 1 : 0;
-        seekStarted = null;
-      }
-      if (slowSeeks >= 3) fallback();
-      else schedule();
-    }
-
     function syncVisibility() {
-      // Hidden tabs can suspend decoding and delay seeked until they return.
-      clearTimeout(timeout);
       cancelAnimationFrame(frame);
       frame = 0;
-      seekStarted = null;
-      slowSeeks = 0;
       if (document.hidden) return;
 
-      const loadSuspended = video.readyState < 2 && video.networkState === video.NETWORK_IDLE;
+      const loadSuspended = video.readyState < video.HAVE_METADATA && video.networkState === video.NETWORK_IDLE;
       if (video.seeking || loadSuspended || video.error?.code === 1) {
         video.load();
       }
-      if (video.readyState < 2) timeout = window.setTimeout(fallback, 10000);
       update();
     }
 
@@ -128,9 +115,10 @@ export default function PaintingLanding() {
       if (error && !(document.hidden && error.code === error.MEDIA_ERR_ABORTED)) setMediaFailed(true);
     }
 
-    video.addEventListener('loadeddata', ready);
+    video.addEventListener('loadedmetadata', schedule);
+    video.addEventListener('loadeddata', schedule);
     video.addEventListener('canplay', schedule);
-    video.addEventListener('seeked', seeked);
+    video.addEventListener('seeked', schedule);
     video.addEventListener('error', mediaError);
     document.addEventListener('visibilitychange', syncVisibility);
     window.addEventListener('pageshow', restorePage);
@@ -138,19 +126,22 @@ export default function PaintingLanding() {
     const observer = new ResizeObserver(schedule);
     observer.observe(stage);
     observer.observe(track);
+    loadClip();
     syncVisibility();
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(timeout);
+      controller.abort();
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('pageshow', restorePage);
       document.removeEventListener('visibilitychange', syncVisibility);
       video.removeEventListener('error', mediaError);
-      video.removeEventListener('loadeddata', ready);
+      video.removeEventListener('loadedmetadata', schedule);
+      video.removeEventListener('loadeddata', schedule);
       video.removeEventListener('canplay', schedule);
-      video.removeEventListener('seeked', seeked);
+      video.removeEventListener('seeked', schedule);
+      if (clipUrl) URL.revokeObjectURL(clipUrl);
       stage.style.removeProperty('--paint-opacity');
     };
   }, [still]);
@@ -164,7 +155,7 @@ export default function PaintingLanding() {
           {still ? (
             <img className="painting-art" src={artwork.poster} alt="Painted figure wearing sunglasses and black trousers" />
           ) : (
-            <video ref={videoRef} className="painting-art" src={artwork.video}
+            <video ref={videoRef} className="painting-art"
               poster={artwork.poster} preload="auto" muted playsInline disablePictureInPicture
               aria-hidden="true" />
           )}
