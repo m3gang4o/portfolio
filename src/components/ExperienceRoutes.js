@@ -43,7 +43,8 @@ export default function ExperienceRoutes({ children }) {
   const [screen, setScreen] = useState({ location });
 
   useLayoutEffect(() => {
-    if (screen.location === location && navigationType !== 'POP' && location.pathname === '/' && !location.hash) {
+    const startsAtTop = location.pathname === '/' || location.pathname === '/about';
+    if (screen.location === location && navigationType !== 'POP' && startsAtTop && !location.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [screen.location, location, navigationType]);
